@@ -68,6 +68,8 @@ a:hover { color: var(--accent); text-decoration-color: currentColor; }
 }
 /* Oculta hasta que el título grande del hero sale de pantalla (ver i18n.js). */
 .site-header.is-revealed { transform: translateY(0); }
+/* Si el foco del teclado entra a la barra, se muestra aunque el hero esté a la vista. */
+.site-header:focus-within { transform: translateY(0); }
 @media (prefers-reduced-motion: reduce) { .site-header { transition: none; } }
 
 .brand { display: flex; align-items: center; gap: var(--space-3); text-decoration: none; }
@@ -94,6 +96,7 @@ a:hover { color: var(--accent); text-decoration-color: currentColor; }
   background: transparent; color: var(--ink-dim); border: none; cursor: pointer;
   transition: all var(--dur-fast) var(--ease);
 }
+.seg-group abbr { text-decoration: none; }
 .seg-group button[aria-pressed="true"] { background: var(--signal); color: var(--screen); }
 
 /* =================== SECCIONES =================== */
@@ -194,15 +197,15 @@ h2.headline {
   width: 128px; text-align: center; text-decoration: none; z-index: 2;
   transition: transform var(--dur-fast) var(--ease);
 }
-.graph-node:hover { transform: translate(-50%,-50%) scale(1.1); z-index: 5; }
+.graph-node:hover, .graph-node:focus-visible { transform: translate(-50%,-50%) scale(1.1); z-index: 5; }
 .graph-node .pip {
   width: 11px; height: 11px; border-radius: 50%;
   border: 2px solid var(--line-strong); background: var(--screen);
   transition: border-color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
 }
-.graph-node:hover .pip { border-color: var(--signal); background: var(--signal); }
+.graph-node:hover .pip, .graph-node:focus-visible .pip { border-color: var(--signal); background: var(--signal); }
 .graph-node .tag { font-family: var(--font-mono); font-size: var(--t-xs); color: var(--ink-dim); white-space: nowrap; }
-.graph-node:hover .tag { color: var(--ink-bright); }
+.graph-node:hover .tag, .graph-node:focus-visible .tag { color: var(--ink-bright); }
 
 /* =================== MISIÓN: círculos anidados =================== */
 .nested-title {
@@ -286,7 +289,7 @@ h2.headline {
 .footnote-ref { font-size: .72em; }
 .footnote-ref a { text-decoration: none; }
 .footnotes { max-width: var(--container); margin: 0 auto; padding: var(--space-12) var(--space-6); border-top: 1px solid var(--line); }
-.footnotes h3 {
+.footnotes h2 {
   font-family: var(--font-mono); font-size: var(--t-xs); text-transform: uppercase;
   letter-spacing: var(--track-wide); color: var(--ink-faint); font-weight: var(--w-medium); margin: 0 0 var(--space-4);
 }
@@ -313,8 +316,6 @@ h2.headline {
 .footer-col a { color: var(--ink-dim); text-decoration: none; }
 .footer-col a:hover { color: var(--signal); text-decoration: underline; }
 .footer-col.small { font-size: var(--t-xs); color: var(--ink-dim); }
-.footer-col .sd { margin-top: var(--space-3); color: var(--ink-dim); }
-.footer-col .sd strong { color: var(--signal); font-weight: var(--w-medium); }
 
 /* =================== RESPONSIVO =================== */
 @media (max-width: 1100px) {
